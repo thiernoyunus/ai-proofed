@@ -1,106 +1,29 @@
-<p align="center">
-  <img src=".github/assets/logo.png" width="112" alt="Editorial AI logo" />
-</p>
+<p align="center"><img src="docs/images/icon.png" width="112" alt="Editorial AI app icon"></p>
 
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://shieldcn.dev/header/grid.svg?title=Editorial+AI&subtitle=Humanize+AI-written+text&logo=googlegemini&mode=dark" />
-    <img alt="Editorial AI" src="https://shieldcn.dev/header/grid.svg?title=Editorial+AI&subtitle=Humanize+AI-written+text&logo=googlegemini&mode=light" />
-  </picture>
-</p>
+<h1 align="center">Editorial AI</h1>
 
-<p align="center">
-  <a href="https://react.dev"><img alt="React" src="https://shieldcn.dev/badge/React-19-61DAFB.svg?logo=react&variant=secondary" /></a>
-  <a href="https://ai.google.dev/"><img alt="Gemini API" src="https://shieldcn.dev/badge/Gemini-API-8E75B2.svg?logo=googlegemini&variant=secondary" /></a>
-  <a href="https://github.com/thiernoyunus/ai-proofed/commits"><img alt="Last commit" src="https://shieldcn.dev/github/last-commit/thiernoyunus/ai-proofed.svg?variant=secondary" /></a>
-  <a href="https://github.com/thiernoyunus/ai-proofed"><img alt="Stars" src="https://shieldcn.dev/github/stars/thiernoyunus/ai-proofed.svg?variant=secondary" /></a>
-</p>
+<p align="center"><strong>Make AI-written text sound like a real person wrote it.</strong></p>
 
-**Editorial AI** is a focused, distraction-free writing assistant designed to humanize AI-generated text. Unlike standard grammar checkers, it uses deep reasoning models to analyze tone, structure, and "AI tells" (words and patterns commonly used by LLMs) to help you write with more character and specificity.
+<p align="center">Free · runs in your browser · bring your own Google Gemini key</p>
 
-Built with **React**, **Tailwind CSS**, and the **Google Gemini API**.
+![Editorial AI with a stiff, robot-sounding paragraph typed on the left and an Analyze button ready](docs/images/editor.jpg)
 
+## Paste it, then analyze
 
-## ✨ Features
+Write or paste your text on the left. Press **Analyze** and the app points out the spots that sound like a chatbot (words like "delve" and "tapestry", or empty phrases). Pick **Flash** for a quick check or **Deep Think** for a slower, more careful one.
 
-- **Split-Screen Workflow**: Write on the left, receive critiques on the right.
-- **Deep Reasoning Engine**: Uses `gemini-3-pro-preview` with a high thinking budget to cross-reference text against a complex style guide.
-- **Interactive Editing**:
-  - **Highlighting**: Hover over a recommendation to see exactly where it applies in your text.
-  - **Auto-Scroll**: The editor automatically scrolls to the relevant section when reviewing feedback.
-  - **One-Click Fixes**: Apply individual suggestions or all of them at once.
-- **Content Import**:
-  - Paste text directly.
-  - **URL Import**: Enter a blog post URL to scrape and strip formatting (powered by Firecrawl).
-  - **Intelligent Paste**: Automatically detects if you paste a bare URL and opens the import tray.
-- **Dynamic Style Guide**: The AI critiques based on `style_guide.md`. Modify this file to change the editor's personality.
+## Fix it with one click
 
-## 🛠️ Tech Stack
+Hover over a suggestion to see exactly which words it means. Accept one fix, or accept them all.
 
-- **Frontend**: React 19 (ES Modules)
-- **Styling**: Tailwind CSS (via CDN for lightweight setup, or PostCSS for production)
-- **AI**: Google GenAI SDK (`@google/genai`)
-- **Scraping**: Firecrawl API
-- **Fonts**: Cormorant Garamond (Serif), Space Grotesk (Sans), Space Mono (Editor)
+## Bring a web page
 
-## 🚀 Getting Started
+Paste a link to a blog post and the app pulls in the text for you (this part needs a free Firecrawl key).
 
-### Prerequisites
+## Get started
 
-1.  **Node.js** (v18+)
-2.  **Google AI Studio API Key**: Get one [here](https://aistudiocdn.com/google-ai-studio).
-3.  **Firecrawl API Key** (Optional): For the URL import feature. Get one [here](https://firecrawl.dev).
+Run it on your computer (see below), open the page it gives you, and paste your own [Google Gemini key](https://aistudio.google.com/apikey) when it asks. Your key is only used to talk to Google.
 
-### Installation
+## Build it yourself
 
-1.  **Fork or Clone the repository**:
-    ```bash
-    git clone https://github.com/thiernoyunus/ai-proofed.git
-    cd ai-proofed
-    ```
-
-2.  **Install dependencies**:
-    ```bash
-    npm install
-    ```
-
-3.  **Configure Environment Variables**:
-    Create a `.env` file in the root directory (or use Replit Secrets):
-    ```env
-    API_KEY=your_google_gemini_api_key
-    FIRECRAWL_API_KEY=your_firecrawl_api_key
-    ```
-    *Note: If using a local `.env` file, ensure it is added to your `.gitignore` to prevent accidentally committing your keys.*
-
-4.  **Run the application**:
-    ```bash
-    npm run dev
-    ```
-
-## 📖 How to Customize
-
-### The Style Guide
-The core intelligence of the app lives in `style_guide.md` at the root of the project. This file contains the "Anti-Patterns" the AI looks for.
-
-To change how the AI critiques your writing:
-1. Open `style_guide.md`.
-2. Add your own rules (e.g., "Avoid passive voice," "Don't use the word 'synergy'").
-3. The app automatically loads this file on startup.
-
-### Analysis Models
-The app uses two modes defined in `services/geminiService.ts`:
-- **Flash (Fast)**: Uses `gemini-2.5-flash` for quick grammar and tone checks.
-- **Deep Think (Pro)**: Uses `gemini-3-pro-preview` with `thinkingBudget: 32768` for complex structural critique.
-
-## 🤝 Contributing
-
-Contributions are welcome!
-1.  Fork the Project
-2.  Create your Feature Branch (`git checkout -b feature/AmazingFeature`)
-3.  Commit your Changes (`git commit -m 'Add some AmazingFeature'`)
-4.  Push to the Branch (`git push origin feature/AmazingFeature`)
-5.  Open a Pull Request
-
-## 📄 License
-
-Distributed under the MIT License. See `LICENSE` for more information.
+Run `npm install`, then `npm run dev`. The writing rules the AI follows live in `style_guide.md`, so you can edit them to change its taste.
